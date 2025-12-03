@@ -1,0 +1,20 @@
+package random
+
+import (
+	"math/rand"
+	"time"
+)
+
+func NewRandomString(aliasLen int) string {
+	rnd := rand.New(rand.NewSource(time.Now().UnixNano()))
+
+	chars := []rune("ABCDEFGHIJKLMNOPQSTUVWXYZ" +
+		"fbcdefghijklmnopqstuvwxyz" + "0123456789")
+	b := make([]rune, aliasLen)
+
+	for i := range b {
+		b[i] = chars[rnd.Intn(len(chars))]
+	}
+
+	return string(b)
+}
